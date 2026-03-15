@@ -3,7 +3,8 @@ import { motion } from 'framer-motion';
 import { 
   ArrowRight, 
   Sparkles, 
-  Target, 
+  Target,
+  Cpu, 
   TrendingUp,
   CheckCircle2,
   Users,
@@ -95,6 +96,17 @@ const stats = [
 export default function Home() {
   const [currentTestimonial, setCurrentTestimonial] = useState(0);
 
+  const brands = [
+    { name: "U-Haul", color: "#0095D6" },
+    { name: "Delta", color: "#C81130" },
+    { name: "Siemens", color: "#009999" },
+    { name: "Boeing", color: "#0039A6" },
+    { name: "Union Pacific", color: "#C6102F" },
+    { name: "Sysco", color: "#F58220" },
+    { name: "John Deere", color: "#FFD100" },
+    { name: "Caterpillar", color: "#FFCD00" },
+  ];
+
   const nextTestimonial = () => {
     setCurrentTestimonial((prev) => (prev + 1) % testimonials.length);
   };
@@ -141,7 +153,7 @@ export default function Home() {
           >
             <motion.div variants={itemVariants}>
               <div className="inline-flex items-center gap-2 bg-orange-100 text-orange-700 px-4 py-2 rounded-full text-sm font-medium mb-6">
-                <Sparkles className="h-4 w-4" />
+                <Cpu className="h-4 w-4" />
                 AI-Powered Career Discovery
               </div>
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 leading-tight mb-6">
@@ -207,7 +219,7 @@ export default function Home() {
                 <motion.div
                   animate={{ y: [0, -10, 0] }}
                   transition={{ repeat: Infinity, duration: 3 }}
-                  className="absolute -top-6 -right-6 bg-white p-4 rounded-2xl shadow-xl"
+                  className="absolute -top-6 -left-6 bg-white p-4 rounded-2xl shadow-xl border border-gray-200"
                 >
                   <div className="flex items-center gap-3">
                     <div className="p-2 bg-green-100 rounded-lg">
@@ -222,7 +234,7 @@ export default function Home() {
                 <motion.div
                   animate={{ y: [0, 10, 0] }}
                   transition={{ repeat: Infinity, duration: 4 }}
-                  className="absolute -bottom-4 -left-4 bg-white p-4 rounded-2xl shadow-xl"
+                  className="absolute -bottom-4 -right-4 bg-white p-4 rounded-2xl shadow-xl border border-gray-200"
                 >
                   <div className="flex items-center gap-3">
                     <div className="p-2 bg-blue-100 rounded-lg">
@@ -261,6 +273,104 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Brands Section */}
+      <section className="py-12 bg-gray-50 border-y border-gray-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-8">
+          <p className="text-sm font-semibold text-gray-500 uppercase tracking-wider">
+            Loved by recruiters, hiring managers, and leaders at:
+          </p>
+        </div>
+        <div className="overflow-hidden">
+          <div className="flex animate-slide">
+            {[...brands, ...brands, ...brands].map((brand, index) => (
+              <div
+                key={index}
+                className="flex-shrink-0 mx-16 flex items-center gap-3"
+              >
+                <div 
+                  className="w-8 h-8 rounded-lg flex items-center justify-center"
+                  style={{ backgroundColor: brand.color }}
+                >
+                  <span className="text-white font-bold text-sm">{brand.name.charAt(0)}</span>
+                </div>
+                <span className="text-xl font-bold text-gray-700">{brand.name}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Career Advice Section */}
+      <section className="py-24 bg-gradient-to-br from-orange-50 to-yellow-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center mb-16"
+          >
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Career Advice & Tips</h2>
+            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+              Expert guidance to help you succeed in your trade career journey
+            </p>
+          </motion.div>
+
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            {[
+              {
+                title: "Build Your Network",
+                desc: "Connect with professionals in your desired field. Attend trade shows and join apprenticeship programs.",
+                icon: Users,
+                image: "https://images.unsplash.com/photo-1557804506-669a67965ba0?w=400&h=300&fit=crop"
+              },
+              {
+                title: "Get Certified",
+                desc: "Obtain relevant certifications and licenses. Many trade careers require specific credentials.",
+                icon: Award,
+                image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=400&h=300&fit=crop"
+              },
+              {
+                title: "Keep Learning",
+                desc: "Stay updated with new technologies and techniques. Continuous learning is key to advancement.",
+                icon: GraduationCap,
+                image: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=400&h=300&fit=crop"
+              },
+              {
+                title: "Create a Portfolio",
+                desc: "Document your work and projects. A strong portfolio demonstrates your skills to employers.",
+                icon: Briefcase,
+                image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&h=300&fit=crop"
+              }
+            ].map((advice, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: index * 0.15 }}
+                viewport={{ once: true }}
+                whileHover={{ y: -5 }}
+                className="bg-white rounded-2xl shadow-md hover:shadow-xl transition-all overflow-hidden group"
+              >
+                <div className="h-40 overflow-hidden">
+                  <img 
+                    src={advice.image} 
+                    alt={advice.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+                <div className="p-6">
+                  <div className="w-10 h-10 bg-orange-100 rounded-xl flex items-center justify-center mb-3">
+                    <advice.icon className="h-5 w-5 text-orange-600" />
+                  </div>
+                  <h3 className="text-lg font-bold text-gray-900 mb-2">{advice.title}</h3>
+                  <p className="text-gray-600 text-sm">{advice.desc}</p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* How It Works */}
       <section className="py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -277,14 +387,14 @@ export default function Home() {
           </motion.div>
 
           <div className="grid md:grid-cols-3 gap-8">
-            {[
+              {[
               { 
                 icon: Target, 
                 title: "1. Take the Quiz", 
                 desc: "Answer thoughtful questions about your work preferences, skills, interests, and career goals.",
                 color: "bg-blue-100 text-blue-600",
                 number: "01",
-                image: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=400&h=300&fit=crop"
+                image: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=400&h=300&fit=crop"
               },
               { 
                 icon: Sparkles, 
@@ -292,7 +402,7 @@ export default function Home() {
                 desc: "Our advanced AI analyzes your responses and matches you with careers that fit perfectly.",
                 color: "bg-orange-100 text-orange-600",
                 number: "02",
-                image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&h=300&fit=crop"
+                image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=400&h=300&fit=crop"
               },
               { 
                 icon: TrendingUp, 
@@ -302,35 +412,69 @@ export default function Home() {
                 number: "03",
                 image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&h=300&fit=crop"
               }
-            ].map((step, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.2 }}
-                viewport={{ once: true }}
-                className="relative bg-white rounded-2xl border border-gray-100 shadow-lg hover:shadow-xl transition-shadow overflow-hidden group"
-              >
-                <div className="relative h-48 overflow-hidden">
-                  <img 
-                    src={step.image} 
-                    alt={step.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
-                  <div className="absolute bottom-4 left-4">
-                    <span className="text-5xl font-bold text-white/30">{step.number}</span>
+            ].map((step, index) => {
+              if (index === 0) {
+                return (
+                  <Link to="/quiz" key={index}>
+                    <motion.div
+                      initial={{ opacity: 0, y: 30 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      transition={{ delay: index * 0.2 }}
+                      viewport={{ once: true }}
+                      className="relative bg-white rounded-2xl border border-gray-100 shadow-lg hover:shadow-xl transition-shadow overflow-hidden group cursor-pointer"
+                    >
+                      <div className="relative h-48 overflow-hidden">
+                        <img 
+                          src={step.image} 
+                          alt={step.title}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+                        <div className="absolute bottom-4 left-4">
+                          <span className="text-5xl font-bold text-white/30">{step.number}</span>
+                        </div>
+                      </div>
+                      <div className="p-6">
+                        <div className={`w-12 h-12 ${step.color} rounded-xl flex items-center justify-center mb-4`}>
+                          <step.icon className="h-6 w-6" />
+                        </div>
+                        <h3 className="text-xl font-bold text-gray-900 mb-3">{step.title}</h3>
+                        <p className="text-gray-600">{step.desc}</p>
+                      </div>
+                    </motion.div>
+                  </Link>
+                );
+              }
+              return (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ delay: index * 0.2 }}
+                  viewport={{ once: true }}
+                  className="relative bg-white rounded-2xl border border-gray-100 shadow-lg hover:shadow-xl transition-shadow overflow-hidden group"
+                >
+                  <div className="relative h-48 overflow-hidden">
+                    <img 
+                      src={step.image} 
+                      alt={step.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+                    <div className="absolute bottom-4 left-4">
+                      <span className="text-5xl font-bold text-white/30">{step.number}</span>
+                    </div>
                   </div>
-                </div>
-                <div className="p-6">
-                  <div className={`w-12 h-12 ${step.color} rounded-xl flex items-center justify-center mb-4`}>
-                    <step.icon className="h-6 w-6" />
+                  <div className="p-6">
+                    <div className={`w-12 h-12 ${step.color} rounded-xl flex items-center justify-center mb-4`}>
+                      <step.icon className="h-6 w-6" />
+                    </div>
+                    <h3 className="text-xl font-bold text-gray-900 mb-3">{step.title}</h3>
+                    <p className="text-gray-600">{step.desc}</p>
                   </div>
-                  <h3 className="text-xl font-bold text-gray-900 mb-3">{step.title}</h3>
-                  <p className="text-gray-600">{step.desc}</p>
-                </div>
-              </motion.div>
-            ))}
+                </motion.div>
+              );
+            })}
           </div>
         </div>
       </section>

@@ -34,10 +34,10 @@ export default function AdminDashboard() {
 
   return (
     <AdminLayout>
-      <div>
-        <h1 className="text-3xl font-bold text-gray-900 mb-8">Admin Dashboard</h1>
+      <div className="p-4 sm:p-6">
+        <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6 sm:mb-8">Admin Dashboard</h1>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-8">
           <StatsCard
             title="Total Users"
             value={data?.total_users || 0}
@@ -64,18 +64,18 @@ export default function AdminDashboard() {
           />
         </div>
 
-        <div className="bg-white rounded-xl shadow-md p-6">
-          <h2 className="text-xl font-bold text-gray-900 mb-4">Popular Careers</h2>
+        <div className="bg-white rounded-xl shadow-md p-4 sm:p-6">
+          <h2 className="text-lg sm:text-xl font-bold text-gray-900 mb-4">Popular Careers</h2>
           <div className="space-y-4">
             {data?.popular_careers?.map((career, index) => (
-              <div key={index} className="flex items-center justify-between">
+              <div key={index} className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-0">
                 <div className="flex items-center gap-3">
-                  <span className="w-8 h-8 rounded-full bg-orange-100 text-orange-600 flex items-center justify-center font-bold text-sm">
+                  <span className="w-8 h-8 rounded-full bg-orange-100 text-orange-600 flex items-center justify-center font-bold text-sm flex-shrink-0">
                     {index + 1}
                   </span>
-                  <span className="font-medium text-gray-900">{career.career}</span>
+                  <span className="font-medium text-gray-900 text-sm sm:text-base">{career.career}</span>
                 </div>
-                <span className="text-gray-600">{career.count} recommendations</span>
+                <span className="text-gray-600 text-sm sm:text-base ml-11 sm:ml-0">{career.count} recommendations</span>
               </div>
             ))}
             {(!data?.popular_careers || data.popular_careers.length === 0) && (
